@@ -11,7 +11,9 @@
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="images/favicon.png" type="image/png" sizes="64x64">
   <script src="js/data.js" defer></script>
+  <script src="js/catalog.js" defer></script>
   <script src="js/modal.js" defer></script>
+  <script src="js/validation.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body id="top">
@@ -97,77 +99,8 @@
 
         <section class="popular" id="popular">
           <h2 class="section-title">Популярные сорта</h2>
-          <div class="product-grid">
-            <article class="product-card product-card--hit">
-              <span class="product-card__badge">Хит</span>
-              <picture>
-                <source type="image/webp" srcset="images/products/ethiopia-400.webp 400w, images/products/ethiopia-800.webp 800w"
-                  sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw">
-                <img class="product-card__image" src="images/products/ethiopia-800.jpg"
-                  srcset="images/products/ethiopia-400.jpg 400w, images/products/ethiopia-800.jpg 800w"
-                  sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw" alt="Эфиопия Иргачеффе" width="800" height="600" loading="lazy">
-              </picture>
-              <div class="product-card__body">
-                <p class="product-card__category">Моносорт · Под фильтр</p>
-                <h3 class="product-card__title">Эфиопия Иргачеффе</h3>
-                <p class="product-card__description">Цветочный аромат, ноты бергамота и персика.</p>
-                <p class="product-card__price">890 ₽ <span class="product-card__unit">/ 250 г</span></p>
-                <div class="product-card__actions">
-                  <a class="button button--secondary" href="product.html">Подробнее<span class="visually-hidden">: Эфиопия Иргачеффе</span></a>
-                  <button class="button product-card__button" type="button" data-product="Эфиопия Иргачеффе">Заказать<span class="visually-hidden">: Эфиопия Иргачеффе</span></button>
-                </div>
-              </div>
-            </article>
-
-            <article class="product-card product-card--hit">
-              <span class="product-card__badge">Хит</span>
-              <picture>
-                <source type="image/webp" srcset="images/products/utro-400.webp 400w, images/products/utro-800.webp 800w"
-                  sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw">
-                <img class="product-card__image" src="images/products/utro-800.jpg"
-                  srcset="images/products/utro-400.jpg 400w, images/products/utro-800.jpg 800w"
-                  sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw" alt="Эспрессо-смесь «Утро»" width="800" height="600" loading="lazy">
-              </picture>
-              <div class="product-card__body">
-                <p class="product-card__category">Смесь · Под эспрессо</p>
-                <h3 class="product-card__title">Эспрессо-смесь «Утро»</h3>
-                <p class="product-card__description">Плотное тело, шоколад и сухофрукты.</p>
-                <p class="product-card__price">690 ₽ <span class="product-card__unit">/ 250 г</span></p>
-                <div class="product-card__actions">
-                  <a class="button button--secondary" href="product.html">Подробнее<span class="visually-hidden">: Эспрессо-смесь «Утро»</span></a>
-                  <button class="button product-card__button" type="button" data-product="Эспрессо-смесь «Утро»">Заказать<span class="visually-hidden">: Эспрессо-смесь «Утро»</span></button>
-                </div>
-              </div>
-            </article>
-
-            <article class="product-card product-card--discount">
-              <span class="product-card__badge">−16%</span>
-              <picture>
-                <source type="image/webp" srcset="images/products/brazil-400.webp 400w, images/products/brazil-800.webp 800w"
-                  sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw">
-                <img class="product-card__image" src="images/products/brazil-800.jpg"
-                  srcset="images/products/brazil-400.jpg 400w, images/products/brazil-800.jpg 800w"
-                  sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw" alt="Бразилия Сантос" width="800" height="600" loading="lazy">
-              </picture>
-              <div class="product-card__body">
-                <p class="product-card__category">Смесь · Под эспрессо</p>
-                <h3 class="product-card__title">Бразилия Сантос</h3>
-                <p class="product-card__description">Мягкий вкус, какао и жареный орех.</p>
-                <p class="product-card__price"><s class="product-card__price-old">620 ₽</s> 520 ₽ <span class="product-card__unit">/ 250 г</span></p>
-                <div class="product-card__actions">
-                  <a class="button button--secondary" href="product.html">Подробнее<span class="visually-hidden">: Бразилия Сантос</span></a>
-                  <button class="button product-card__button" type="button" data-product="Бразилия Сантос">Заказать<span class="visually-hidden">: Бразилия Сантос</span></button>
-                </div>
-              </div>
-            </article>
-          </div>
+          <div class="product-grid" data-popular-container></div>
           <a class="popular__more" href="catalog.html">Смотреть весь каталог →</a>
-        </section>
-
-        <section class="js-check" aria-labelledby="js-check-title">
-          <h2 class="section-title" id="js-check-title">Проверка JavaScript</h2>
-          <p class="js-message">JavaScript пока не выполнился.</p>
-          <pre class="product-output"></pre>
         </section>
 
         <section class="reviews" id="reviews">
@@ -207,9 +140,9 @@
       <nav class="site-footer__column" aria-label="Каталог">
         <h2 class="site-footer__title">Каталог</h2>
         <ul class="site-footer__list">
-            <li><a class="site-footer__link" href="catalog.html#mono">Моносорта</a></li>
-            <li><a class="site-footer__link" href="catalog.html#blends">Эспрессо-смеси</a></li>
-            <li><a class="site-footer__link" href="catalog.html#accessories">Аксессуары</a></li>
+            <li><a class="site-footer__link" href="catalog.html?category=mono">Моносорта</a></li>
+            <li><a class="site-footer__link" href="catalog.html?category=blend">Эспрессо-смеси</a></li>
+            <li><a class="site-footer__link" href="catalog.html?category=accessory">Аксессуары</a></li>
         </ul>
       </nav>
       <nav class="site-footer__column" aria-label="Покупателям">

@@ -1525,12 +1525,81 @@ button:disabled,
   }
 }
 
-/* Учебный блок проверки JavaScript (КР №4) */
-.product-output {
-  padding: var(--space-md);
-  overflow-x: auto;
-  white-space: pre-wrap;
-  color: #f9fafb;
-  background-color: var(--color-dark);
+/* ===============================
+   32. КР №4: элементы, которые создаёт JavaScript
+   =============================== */
+
+/* пустой результат каталога */
+.catalog-empty {
+  padding: var(--space-xl) var(--space-lg);
+  text-align: center;
+  background-color: var(--color-surface);
+  border: 1px dashed var(--color-border);
   border-radius: var(--radius-md);
+}
+
+.catalog-empty__title {
+  margin-bottom: var(--space-sm);
+  font-size: var(--font-size-lg);
+}
+
+.catalog-empty__text {
+  max-width: 460px;
+  margin: 0 auto var(--space-md);
+  color: var(--color-text-muted);
+}
+
+.catalog-empty__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+.catalog-filters .catalog__select,
+.catalog-filters__input[type="search"] {
+  width: 100%;
+}
+
+/* ошибка под полем формы */
+.order-form__error {
+  margin: 0;
+  color: var(--color-danger);
+  font-size: var(--font-size-sm);
+}
+
+.order-form__error:empty {
+  display: none;
+}
+
+.order-form__field--checkbox {
+  flex-wrap: wrap;
+}
+
+.order-form__field--checkbox .order-form__error {
+  flex-basis: 100%;
+}
+
+/* всплывающее уведомление внизу экрана */
+.notice-toast {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-lg);
+  z-index: calc(var(--z-header) + 1);
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: 12px var(--space-lg);
+  border-radius: var(--radius-md);
+  background-color: var(--color-dark);
+  color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 20px);
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.notice-toast--visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
