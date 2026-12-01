@@ -12,7 +12,8 @@
   <link rel="icon" href="images/favicon.png" type="image/png" sizes="64x64">
   <script src="js/data.js" defer></script>
   <script src="js/catalog.js" defer></script>
-  <script src="js/modal.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/product.js" defer></script>
   <script src="js/validation.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
@@ -37,6 +38,9 @@
             <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
           </ul>
         </nav>
+        <a class="site-header__cart" href="cart.html">
+          Корзина <span class="site-header__cart-count" data-cart-count hidden>0</span>
+        </a>
         <a class="button site-header__cta" href="order.html">Оформить заявку</a>
       </div>
     </div>
@@ -151,6 +155,7 @@
             <li><a class="site-footer__link" href="index.html#advantages">Преимущества</a></li>
             <li><a class="site-footer__link" href="delivery.html#tariffs">Тарифы доставки</a></li>
             <li><a class="site-footer__link" href="delivery.html#faq">Вопросы и ответы</a></li>
+            <li><a class="site-footer__link" href="cart.html">Корзина</a></li>
             <li><a class="site-footer__link" href="order.html">Оформить заявку</a></li>
         </ul>
       </nav>
@@ -172,70 +177,5 @@
 
   <a class="to-top" href="#top" aria-label="Наверх">↑</a>
 
-  <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
-    <button class="order-dialog__close" type="button" data-dialog-close aria-label="Закрыть окно">×</button>
-    <h2 class="order-dialog__title" id="order-dialog-title">Быстрая заявка</h2>
-
-    <form class="order-form" id="order-form" action="#" method="post" novalidate>
-      <input id="selected-product" name="selected-product" type="hidden">
-
-      <p class="order-dialog__product">Товар: <strong id="selected-product-label">не выбран</strong></p>
-
-      <div class="order-form__field">
-        <label class="order-form__label" for="dialog-name">Имя <span class="order-form__required" aria-hidden="true">*</span></label>
-        <input class="order-form__input" id="dialog-name" name="name" type="text" placeholder="Введите ваше имя"
-          minlength="2" autocomplete="given-name" required>
-      </div>
-
-      <div class="order-form__field">
-        <label class="order-form__label" for="dialog-email">E-mail <span class="order-form__required" aria-hidden="true">*</span></label>
-        <input class="order-form__input" id="dialog-email" name="email" type="email" placeholder="name@example.com"
-          autocomplete="email" required>
-      </div>
-
-      <div class="order-form__field">
-        <label class="order-form__label" for="dialog-phone">Телефон <span class="order-form__required" aria-hidden="true">*</span></label>
-        <input class="order-form__input" id="dialog-phone" name="phone" type="tel" placeholder="+7 999 123-45-67"
-          pattern="^\+?[0-9\s\-\(\)]{10,18}$" autocomplete="tel" aria-describedby="dialog-phone-hint" required>
-        <small class="order-form__hint" id="dialog-phone-hint">Формат: +7 999 123-45-67</small>
-      </div>
-
-      <div class="order-form__field">
-        <label class="order-form__label" for="dialog-date">Желаемая дата доставки</label>
-        <input class="order-form__input" id="dialog-date" name="date" type="date" required>
-      </div>
-
-      <div class="order-form__field">
-        <label class="order-form__label" for="dialog-topic">Тема заявки</label>
-        <select class="order-form__input" id="dialog-topic" name="topic" required>
-          <option value="">Выберите тему</option>
-          <option value="order">Заказ кофе</option>
-          <option value="subscription">Подписка на кофе</option>
-          <option value="wholesale">Оптовая закупка</option>
-          <option value="question">Вопрос о товаре</option>
-        </select>
-      </div>
-
-      <div class="order-form__field">
-        <label class="order-form__label" for="dialog-comment">Комментарий</label>
-        <textarea class="order-form__input order-form__input--textarea" id="dialog-comment" name="comment" rows="4"
-          maxlength="500" placeholder="Например: позвоните перед доставкой"></textarea>
-      </div>
-
-      <div class="order-form__field order-form__field--checkbox">
-        <input class="order-form__checkbox" id="dialog-agree" name="agree" type="checkbox" required>
-        <label class="order-form__label" for="dialog-agree">Я согласен на обработку персональных данных</label>
-      </div>
-
-      <div class="order-form__actions">
-        <button class="button" type="submit">Отправить</button>
-        <button class="button button--secondary" type="button" data-dialog-close>Отмена</button>
-      </div>
-
-      <p class="order-form__success" role="status" hidden>
-        Спасибо! Заявка отправлена, мы свяжемся с вами в течение рабочего дня.
-      </p>
-    </form>
-  </dialog>
 </body>
 </html>

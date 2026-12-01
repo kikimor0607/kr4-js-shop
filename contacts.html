@@ -12,7 +12,8 @@
   <link rel="icon" href="images/favicon.png" type="image/png" sizes="64x64">
   <script src="js/data.js" defer></script>
   <script src="js/catalog.js" defer></script>
-  <script src="js/modal.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/product.js" defer></script>
   <script src="js/validation.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
@@ -37,6 +38,9 @@
             <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="contacts.html" aria-current="page">Контакты</a></li>
           </ul>
         </nav>
+        <a class="site-header__cart" href="cart.html">
+          Корзина <span class="site-header__cart-count" data-cart-count hidden>0</span>
+        </a>
         <a class="button site-header__cta" href="order.html">Оформить заявку</a>
       </div>
     </div>
@@ -164,6 +168,7 @@
             <li><a class="site-footer__link" href="index.html#advantages">Преимущества</a></li>
             <li><a class="site-footer__link" href="delivery.html#tariffs">Тарифы доставки</a></li>
             <li><a class="site-footer__link" href="delivery.html#faq">Вопросы и ответы</a></li>
+            <li><a class="site-footer__link" href="cart.html">Корзина</a></li>
             <li><a class="site-footer__link" href="order.html">Оформить заявку</a></li>
         </ul>
       </nav>
