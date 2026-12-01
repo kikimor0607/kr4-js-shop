@@ -230,5 +230,6 @@ document.addEventListener('click', (event) => {
     return;
   }
   const item = findProductById(Number(button.dataset.id));
+  addToCart(item.id);
   showNotice(`«${item.title}» добавлен в корзину`);
 });
