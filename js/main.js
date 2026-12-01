@@ -25,21 +25,88 @@ function getProductStatus(item) {
 
 function createProductSummary(item) {
   const finalPrice = calculateFinalPrice(item.price, item.discountPercent);
-  return `${item.title}: ${formatPrice(finalPrice)} со скидкой ${item.discountPercent}%. Статус: ${getProductStatus(item)}.`;
+  return `${item.title}: ${formatPrice(finalPrice)}. Статус: ${getProductStatus(item)}.`;
 }
+
+// ---------- Функции для массива товаров ----------
+function getProductTitles(items) {
+  return items.map((item) => item.title);
+}
+
+function getAvailableProducts(items) {
+  return items.filter((item) => item.isAvailable);
+}
+
+function searchProducts(items, query) {
+  const text = query.trim().toLowerCase();
+  return items.filter((item) => item.title.toLowerCase().includes(text));
+}
+
+function filterByCategory(items, category) {
+  if (category === 'all') {
+    return items;
+  }
+  return items.filter((item) => item.category === category);
+}
+
+// Сортируем копию массива, чтобы не менять исходный порядок товаров.
+function sortByPrice(items, direction) {
+  return [...items].sort((a, b) => {
+    const diff = calculateFinalPrice(a.price, a.discountPercent) - calculateFinalPrice(b.price, b.discountPercent);
+    return direction === 'desc' ? -diff : diff;
+  });
+}
+
+function findProductById(items, id) {
+  return items.find((item) => item.id === id);
+}
+
+function getTotalPrice(items) {
+  return items.reduce((sum, item) => sum + calculateFinalPrice(item.price, item.discountPercent), 0);
+}
+
+function countAvailable(items) {
+  return getAvailableProducts(items).length;
+}
+
+function getAveragePrice(items) {
+  if (items.length === 0) {
+    return 0;
+  }
+  return Math.round(getTotalPrice(items) / items.length);
+}
+
+// Поиск, фильтр и сортировка вместе.
+function getVisibleProducts(items, { query = '', category = 'all', sort = 'price-asc' } = {}) {
+  const found = searchProducts(items, query);
+  const filtered = filterByCategory(found, category);
+  return sortByPrice(filtered, sort === 'price-desc' ? 'desc' : 'asc');
+}
+
+// Проверка в консоли.
+console.table(products);
+console.log('Названия:', getProductTitles(products));
+console.log('Моносорта дешевле первыми:', getVisibleProducts(products, { category: 'mono' }));
+console.log('Поиск «колумбия»:', searchProducts(products, 'колумбия'));
+console.log('Товар с id 3:', findProductById(products, 3));
 
 // Вывод на страницу только через textContent: так текст не превращается в HTML.
 const jsMessage = document.querySelector('.js-message');
 const productOutput = document.querySelector('.product-output');
 
 if (jsMessage) {
-  jsMessage.textContent = 'JavaScript подключён.';
+  jsMessage.textContent = `JavaScript подключён. Товаров в массиве: ${products.length}.`;
 }
 
 if (productOutput) {
-  productOutput.textContent = createProductSummary(product);
+  const cheapest = sortByPrice(products, 'asc')[0];
+  productOutput.textContent = [
+    `В наличии: ${countAvailable(products)} из ${products.length}`,
+    `Средняя цена: ${formatPrice(getAveragePrice(products))}`,
+    `Сумма всех товаров: ${formatPrice(getTotalPrice(products))}`,
+    `Самый недорогой: ${createProductSummary(cheapest)}`
+  ].join('\n');
 }
-
 
 // ---------- Формы заявки и обратной связи ----------
 document.querySelectorAll('.order-form').forEach((form) => {
