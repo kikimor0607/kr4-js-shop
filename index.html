@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Зерно | кофе свежей обжарки</title>
+  <meta name="description" content="Интернет-магазин кофе свежей обжарки «Зерно»: specialty-зерно, эспрессо-смеси и доставка по России.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/favicon.png" type="image/png" sizes="64x64">
+  <script src="js/main.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__logo" href="index.html">
+        <span class="site-header__logo-mark" aria-hidden="true">●</span> Зерно
+      </a>
+      <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-toggle>
+        <span class="site-header__toggle-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Меню</span>
+      </button>
+      <div class="site-header__menu" id="site-menu">
+        <nav class="site-nav" aria-label="Основная навигация">
+          <ul class="site-nav__list">
+            <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="index.html" aria-current="page">Главная</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="delivery.html">Доставка и оплата</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+          </ul>
+        </nav>
+        <a class="button site-header__cta" href="order.html">Оформить заявку</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+    <section class="hero">
+      <div class="hero__content">
+        <h1 class="hero__title">Свежеобжаренный кофе в зёрнах</h1>
+        <p class="hero__text">
+          Обжариваем три раза в неделю в Москве. Можно заказать доставку
+          или забрать самому из шоурума в Коммунарке.
+        </p>
+        <div class="hero__actions">
+          <a class="button button--large" href="catalog.html">Перейти в каталог</a>
+          <a class="button button--secondary button--large" href="order.html">Оформить заявку</a>
+        </div>
+      </div>
+      <picture class="hero__picture">
+        <source media="(min-width: 768px)" type="image/webp" srcset="images/hero-960.webp">
+        <source media="(min-width: 768px)" srcset="images/hero-960.jpg">
+        <source type="image/webp" srcset="images/hero-640.webp">
+        <img class="hero__image" src="images/hero-640.jpg" alt="Чашка кофе на блюдце с жареными зёрнами" width="640" height="360">
+      </picture>
+    </section>
+
+    <nav class="page-anchors" aria-label="Разделы главной страницы">
+      <a class="page-anchors__link" href="#advantages">Как мы работаем</a>
+      <a class="page-anchors__link" href="#popular">Популярные сорта</a>
+      <a class="page-anchors__link" href="#reviews">Отзывы</a>
+      <a class="page-anchors__link" href="#contacts">Контакты</a>
+    </nav>
+
+    <div class="page-layout">
+      <div class="page-layout__main">
+        <section class="advantages" id="advantages">
+          <h2 class="section-title">Как мы работаем</h2>
+          <ul class="advantages__list">
+          <li class="advantages__item">
+            <h3 class="advantages__title">Обжарка 3 раза в неделю</h3>
+            <p class="advantages__text">Понедельник, среда и пятница, кофе уезжает в тот же или на следующий день.</p>
+          </li>
+
+          <li class="advantages__item">
+            <h3 class="advantages__title">Маленькие партии</h3>
+            <p class="advantages__text">Обжариваем по 5-10 кг, поэтому кофе не лежит на складе месяцами.</p>
+          </li>
+
+          <li class="advantages__item">
+            <h3 class="advantages__title">Помол бесплатно</h3>
+            <p class="advantages__text">Под турку, гейзер, фильтр или эспрессо, напишите в комментарии к заказу.</p>
+          </li>
+
+          <li class="advantages__item">
+            <h3 class="advantages__title">Доставка по Москве от 1 дня</h3>
+            <p class="advantages__text">По России отправляем через СДЭК.</p>
+          </li>
+          </ul>
+        </section>
+
+        <section class="popular" id="popular">
+          <h2 class="section-title">Популярные сорта</h2>
+          <div class="product-grid">
+            <article class="product-card product-card--hit">
+              <span class="product-card__badge">Хит</span>
+              <picture>
+                <source type="image/webp" srcset="images/products/ethiopia-400.webp 400w, images/products/ethiopia-800.webp 800w"
+                  sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw">
+                <img class="product-card__image" src="images/products/ethiopia-800.jpg"
+                  srcset="images/products/ethiopia-400.jpg 400w, images/products/ethiopia-800.jpg 800w"
+                  sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw" alt="Эфиопия Иргачеффе" width="800" height="600" loading="lazy">
+              </picture>
+              <div class="product-card__body">
+                <p class="product-card__category">Моносорт · Под фильтр</p>
+                <h3 class="product-card__title">Эфиопия Иргачеффе</h3>
+                <p class="product-card__description">Цветочный аромат, ноты бергамота и персика.</p>
+                <p class="product-card__price">890 ₽ <span class="product-card__unit">/ 250 г</span></p>
+                <div class="product-card__actions">
+                  <a class="button button--secondary" href="product.html">Подробнее<span class="visually-hidden">: Эфиопия Иргачеффе</span></a>
+                  <button class="button product-card__button" type="button" data-product="Эфиопия Иргачеффе">Заказать<span class="visually-hidden">: Эфиопия Иргачеффе</span></button>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card product-card--hit">
+              <span class="product-card__badge">Хит</span>
+              <picture>
+                <source type="image/webp" srcset="images/products/utro-400.webp 400w, images/products/utro-800.webp 800w"
+                  sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw">
+                <img class="product-card__image" src="images/products/utro-800.jpg"
+                  srcset="images/products/utro-400.jpg 400w, images/products/utro-800.jpg 800w"
+                  sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw" alt="Эспрессо-смесь «Утро»" width="800" height="600" loading="lazy">
+              </picture>
+              <div class="product-card__body">
+                <p class="product-card__category">Смесь · Под эспрессо</p>
+                <h3 class="product-card__title">Эспрессо-смесь «Утро»</h3>
+                <p class="product-card__description">Плотное тело, шоколад и сухофрукты.</p>
+                <p class="product-card__price">690 ₽ <span class="product-card__unit">/ 250 г</span></p>
+                <div class="product-card__actions">
+                  <a class="button button--secondary" href="product.html">Подробнее<span class="visually-hidden">: Эспрессо-смесь «Утро»</span></a>
+                  <button class="button product-card__button" type="button" data-product="Эспрессо-смесь «Утро»">Заказать<span class="visually-hidden">: Эспрессо-смесь «Утро»</span></button>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card product-card--discount">
+              <span class="product-card__badge">−16%</span>
+              <picture>
+                <source type="image/webp" srcset="images/products/brazil-400.webp 400w, images/products/brazil-800.webp 800w"
+                  sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw">
+                <img class="product-card__image" src="images/products/brazil-800.jpg"
+                  srcset="images/products/brazil-400.jpg 400w, images/products/brazil-800.jpg 800w"
+                  sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw" alt="Бразилия Сантос" width="800" height="600" loading="lazy">
+              </picture>
+              <div class="product-card__body">
+                <p class="product-card__category">Смесь · Под эспрессо</p>
+                <h3 class="product-card__title">Бразилия Сантос</h3>
+                <p class="product-card__description">Мягкий вкус, какао и жареный орех.</p>
+                <p class="product-card__price"><s class="product-card__price-old">620 ₽</s> 520 ₽ <span class="product-card__unit">/ 250 г</span></p>
+                <div class="product-card__actions">
+                  <a class="button button--secondary" href="product.html">Подробнее<span class="visually-hidden">: Бразилия Сантос</span></a>
+                  <button class="button product-card__button" type="button" data-product="Бразилия Сантос">Заказать<span class="visually-hidden">: Бразилия Сантос</span></button>
+                </div>
+              </div>
+            </article>
+          </div>
+          <a class="popular__more" href="catalog.html">Смотреть весь каталог →</a>
+        </section>
+
+        <section class="reviews" id="reviews">
+          <h2 class="section-title">Отзывы</h2>
+          <div class="reviews__list">
+            <blockquote class="review">
+              <p class="review__text">Завариваю в воронке, очень цветочный и сладкий. Пришёл через 2 дня после обжарки.</p>
+              <footer class="review__author">Анна К., 12 октября <span class="review__rating">Оценка: 5 из 5, Эфиопия Иргачеффе</span></footer>
+            </blockquote>
+            <blockquote class="review">
+              <p class="review__text">Беру для кофемашины уже несколько месяцев, вкус стабильный, без горечи.</p>
+              <footer class="review__author">Игорь, 3 октября <span class="review__rating">Оценка: 5 из 5, «Утро»</span></footer>
+            </blockquote>
+            <blockquote class="review">
+              <p class="review__text">Кофе хороший, но курьер опоздал почти на час. Помол под турку сделали как просила.</p>
+              <footer class="review__author">Мария С., 27 сентября <span class="review__rating">Оценка: 4 из 5, Бразилия Сантос</span></footer>
+            </blockquote>
+          </div>
+        </section>
+      </div>
+
+      <aside class="promo page-layout__aside">
+        <h2 class="promo__title">Скидка на первый заказ</h2>
+        <p class="promo__text">Промокод <strong class="promo__code">FIRST10</strong> даёт 10% на первую покупку.</p>
+        <p class="promo__text">Действует на заказы от 1&nbsp;500&nbsp;₽.</p>
+        <a class="button button--small" href="order.html">Оформить заявку</a>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="contacts">
+    <div class="container site-footer__inner">
+      <section class="site-footer__column">
+        <h2 class="site-footer__title">Зерно</h2>
+        <p class="site-footer__text">Обжарочная кофе в Москве. Работаем с 2019 года.</p>
+      </section>
+      <nav class="site-footer__column" aria-label="Каталог">
+        <h2 class="site-footer__title">Каталог</h2>
+        <ul class="site-footer__list">
+            <li><a class="site-footer__link" href="catalog.html#mono">Моносорта</a></li>
+            <li><a class="site-footer__link" href="catalog.html#blends">Эспрессо-смеси</a></li>
+            <li><a class="site-footer__link" href="catalog.html#accessories">Аксессуары</a></li>
+        </ul>
+      </nav>
+      <nav class="site-footer__column" aria-label="Покупателям">
+        <h2 class="site-footer__title">Покупателям</h2>
+        <ul class="site-footer__list">
+            <li><a class="site-footer__link" href="index.html#advantages">Преимущества</a></li>
+            <li><a class="site-footer__link" href="delivery.html#tariffs">Тарифы доставки</a></li>
+            <li><a class="site-footer__link" href="delivery.html#faq">Вопросы и ответы</a></li>
+            <li><a class="site-footer__link" href="order.html">Оформить заявку</a></li>
+        </ul>
+      </nav>
+      <section class="site-footer__column">
+        <h2 class="site-footer__title">Контакты</h2>
+        <address class="site-footer__address">
+          Москва, Коммунарка, ул. Василия Ощепкова, 4<br>
+          <a class="site-footer__link" href="tel:+79647712726">+7 (964) 771-27-26</a><br>
+          <a class="site-footer__link" href="mailto:bachinskijdaniel@gmail.com">bachinskijdaniel@gmail.com</a><br>
+          <a class="site-footer__link" href="https://t.me/k1kim0rr">Telegram: @k1kim0rr</a>
+        </address>
+      </section>
+    </div>
+    <div class="container site-footer__bottom">
+      <p>&copy; 2026 Зерно. Бачинский Даниэль</p>
+      <a class="site-footer__link" href="#top">Наверх ↑</a>
+    </div>
+  </footer>
+
+  <a class="to-top" href="#top" aria-label="Наверх">↑</a>
+
+  <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
+    <button class="order-dialog__close" type="button" data-dialog-close aria-label="Закрыть окно">×</button>
+    <h2 class="order-dialog__title" id="order-dialog-title">Быстрая заявка</h2>
+
+    <form class="order-form" id="order-form" action="#" method="post" novalidate>
+      <input id="selected-product" name="selected-product" type="hidden">
+
+      <p class="order-dialog__product">Товар: <strong id="selected-product-label">не выбран</strong></p>
+
+      <div class="order-form__field">
+        <label class="order-form__label" for="dialog-name">Имя <span class="order-form__required" aria-hidden="true">*</span></label>
+        <input class="order-form__input" id="dialog-name" name="name" type="text" placeholder="Введите ваше имя"
+          minlength="2" autocomplete="given-name" required>
+      </div>
+
+      <div class="order-form__field">
+        <label class="order-form__label" for="dialog-email">E-mail <span class="order-form__required" aria-hidden="true">*</span></label>
+        <input class="order-form__input" id="dialog-email" name="email" type="email" placeholder="name@example.com"
+          autocomplete="email" required>
+      </div>
+
+      <div class="order-form__field">
+        <label class="order-form__label" for="dialog-phone">Телефон <span class="order-form__required" aria-hidden="true">*</span></label>
+        <input class="order-form__input" id="dialog-phone" name="phone" type="tel" placeholder="+7 999 123-45-67"
+          pattern="^\+?[0-9\s\-\(\)]{10,18}$" autocomplete="tel" aria-describedby="dialog-phone-hint" required>
+        <small class="order-form__hint" id="dialog-phone-hint">Формат: +7 999 123-45-67</small>
+      </div>
+
+      <div class="order-form__field">
+        <label class="order-form__label" for="dialog-date">Желаемая дата доставки</label>
+        <input class="order-form__input" id="dialog-date" name="date" type="date" required>
+      </div>
+
+      <div class="order-form__field">
+        <label class="order-form__label" for="dialog-topic">Тема заявки</label>
+        <select class="order-form__input" id="dialog-topic" name="topic" required>
+          <option value="">Выберите тему</option>
+          <option value="order">Заказ кофе</option>
+          <option value="subscription">Подписка на кофе</option>
+          <option value="wholesale">Оптовая закупка</option>
+          <option value="question">Вопрос о товаре</option>
+        </select>
+      </div>
+
+      <div class="order-form__field">
+        <label class="order-form__label" for="dialog-comment">Комментарий</label>
+        <textarea class="order-form__input order-form__input--textarea" id="dialog-comment" name="comment" rows="4"
+          maxlength="500" placeholder="Например: позвоните перед доставкой"></textarea>
+      </div>
+
+      <div class="order-form__field order-form__field--checkbox">
+        <input class="order-form__checkbox" id="dialog-agree" name="agree" type="checkbox" required>
+        <label class="order-form__label" for="dialog-agree">Я согласен на обработку персональных данных</label>
+      </div>
+
+      <div class="order-form__actions">
+        <button class="button" type="submit">Отправить</button>
+        <button class="button button--secondary" type="button" data-dialog-close>Отмена</button>
+      </div>
+
+      <p class="order-form__success" role="status" hidden>
+        Спасибо! Заявка отправлена, мы свяжемся с вами в течение рабочего дня.
+      </p>
+    </form>
+  </dialog>
+</body>
+</html>

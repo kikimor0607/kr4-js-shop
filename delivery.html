@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Доставка и оплата | Зерно</title>
+  <meta name="description" content="Тарифы доставки кофе по Москве и России, способы оплаты и ответы на частые вопросы.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/favicon.png" type="image/png" sizes="64x64">
+  <script src="js/main.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__logo" href="index.html">
+        <span class="site-header__logo-mark" aria-hidden="true">●</span> Зерно
+      </a>
+      <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-toggle>
+        <span class="site-header__toggle-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Меню</span>
+      </button>
+      <div class="site-header__menu" id="site-menu">
+        <nav class="site-nav" aria-label="Основная навигация">
+          <ul class="site-nav__list">
+            <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+            <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="delivery.html" aria-current="page">Доставка и оплата</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+          </ul>
+        </nav>
+        <a class="button site-header__cta" href="order.html">Оформить заявку</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <ol class="breadcrumbs__list">
+        <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="index.html">Главная</a></li>
+        <li class="breadcrumbs__item" aria-current="page">Доставка и оплата</li>
+      </ol>
+    </nav>
+
+    <h1 class="page-title">Доставка и оплата</h1>
+
+    <section class="delivery" id="tariffs">
+      <h2 class="section-title">Сравнение тарифов доставки</h2>
+      <div class="table-wrapper">
+        <table class="spec-table spec-table--compare">
+          <caption class="spec-table__caption">Тарифы доставки и их условия</caption>
+          <thead>
+            <tr>
+              <th class="spec-table__head" scope="col">Параметр</th>
+              <th class="spec-table__head" scope="col">Самовывоз</th>
+              <th class="spec-table__head spec-table__head--accent" scope="col">Курьер по Москве</th>
+              <th class="spec-table__head" scope="col">СДЭК по России</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th class="spec-table__name" scope="row">Стоимость</th><td class="spec-table__value" data-label="Самовывоз">Бесплатно</td><td class="spec-table__value" data-label="Курьер по Москве">300 ₽, от 2 000 ₽ бесплатно</td><td class="spec-table__value" data-label="СДЭК по России">от 350 ₽</td></tr>
+            <tr><th class="spec-table__name" scope="row">Срок</th><td class="spec-table__value" data-label="Самовывоз">В день обжарки</td><td class="spec-table__value" data-label="Курьер по Москве">1 день</td><td class="spec-table__value" data-label="СДЭК по России">2-7 дней</td></tr>
+            <tr><th class="spec-table__name" scope="row">Оплата при получении</th><td class="spec-table__value" data-label="Самовывоз">Да</td><td class="spec-table__value" data-label="Курьер по Москве">Да</td><td class="spec-table__value" data-label="СДЭК по России">Нет</td></tr>
+            <tr><th class="spec-table__name" scope="row">Отслеживание</th><td class="spec-table__value" data-label="Самовывоз">нет</td><td class="spec-table__value" data-label="Курьер по Москве">SMS от курьера</td><td class="spec-table__value" data-label="СДЭК по России">Трек-номер</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="payment" id="payment">
+      <h2 class="section-title">Способы оплаты</h2>
+      <ul class="payment__list">
+        <li class="payment__item"><h3 class="payment__title">Картой онлайн</h3><p class="payment__text">Ссылка на оплату придёт после подтверждения заявки.</p></li>
+        <li class="payment__item"><h3 class="payment__title">СБП</h3><p class="payment__text">Оплата по QR-коду без комиссии.</p></li>
+        <li class="payment__item"><h3 class="payment__title">При получении</h3><p class="payment__text">Наличными или картой курьеру и в шоуруме.</p></li>
+      </ul>
+    </section>
+
+    <section class="faq" id="faq">
+      <h2 class="section-title">Частые вопросы</h2>
+      <div class="faq__list">
+        <details class="faq__item">
+          <summary class="faq__question">Как быстро вы отправляете заказ?</summary>
+          <p class="faq__answer">Обжариваем по понедельникам, средам и пятницам и отправляем в день обжарки или на следующий день.</p>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__question">Можно ли вернуть кофе?</summary>
+          <p class="faq__answer">Если кофе не понравился, напишите нам в течение 14 дней, заменим сорт или вернём деньги.</p>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__question">Какой помол выбрать?</summary>
+          <p class="faq__answer">Для турки самый мелкий, для эспрессо мелкий, для воронки средний, для френч-пресса крупный.</p>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__question">Есть ли самовывоз?</summary>
+          <p class="faq__answer">Да, из шоурума в Коммунарке (ул. Василия Ощепкова, 4), бесплатно, в день готовности заказа.</p>
+        </details>
+      </div>
+    </section>
+
+    <p class="page-note">Готовы заказать? <a href="order.html">Оформите заявку</a> или посмотрите <a href="catalog.html">каталог</a>.</p>
+  </main>
+
+  <footer class="site-footer" id="contacts">
+    <div class="container site-footer__inner">
+      <section class="site-footer__column">
+        <h2 class="site-footer__title">Зерно</h2>
+        <p class="site-footer__text">Обжарочная кофе в Москве. Работаем с 2019 года.</p>
+      </section>
+      <nav class="site-footer__column" aria-label="Каталог">
+        <h2 class="site-footer__title">Каталог</h2>
+        <ul class="site-footer__list">
+            <li><a class="site-footer__link" href="catalog.html#mono">Моносорта</a></li>
+            <li><a class="site-footer__link" href="catalog.html#blends">Эспрессо-смеси</a></li>
+            <li><a class="site-footer__link" href="catalog.html#accessories">Аксессуары</a></li>
+        </ul>
+      </nav>
+      <nav class="site-footer__column" aria-label="Покупателям">
+        <h2 class="site-footer__title">Покупателям</h2>
+        <ul class="site-footer__list">
+            <li><a class="site-footer__link" href="index.html#advantages">Преимущества</a></li>
+            <li><a class="site-footer__link" href="delivery.html#tariffs">Тарифы доставки</a></li>
+            <li><a class="site-footer__link" href="delivery.html#faq">Вопросы и ответы</a></li>
+            <li><a class="site-footer__link" href="order.html">Оформить заявку</a></li>
+        </ul>
+      </nav>
+      <section class="site-footer__column">
+        <h2 class="site-footer__title">Контакты</h2>
+        <address class="site-footer__address">
+          Москва, Коммунарка, ул. Василия Ощепкова, 4<br>
+          <a class="site-footer__link" href="tel:+79647712726">+7 (964) 771-27-26</a><br>
+          <a class="site-footer__link" href="mailto:bachinskijdaniel@gmail.com">bachinskijdaniel@gmail.com</a><br>
+          <a class="site-footer__link" href="https://t.me/k1kim0rr">Telegram: @k1kim0rr</a>
+        </address>
+      </section>
+    </div>
+    <div class="container site-footer__bottom">
+      <p>&copy; 2026 Зерно. Бачинский Даниэль</p>
+      <a class="site-footer__link" href="#top">Наверх ↑</a>
+    </div>
+  </footer>
+
+  <a class="to-top" href="#top" aria-label="Наверх">↑</a>
+</body>
+</html>
