@@ -11,7 +11,9 @@
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="images/favicon.png" type="image/png" sizes="64x64">
   <script src="js/data.js" defer></script>
+  <script src="js/catalog.js" defer></script>
   <script src="js/modal.js" defer></script>
+  <script src="js/validation.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body id="top">
@@ -52,39 +54,29 @@
 
     <div class="catalog">
       <button class="button button--secondary catalog__filters-toggle" type="button"
-        aria-expanded="false" aria-controls="catalog-filters" data-toggle>Фильтры</button>
+        aria-expanded="false" aria-controls="catalog-filters" data-toggle>Фильтры и поиск</button>
       <aside class="catalog-filters" id="catalog-filters" aria-label="Фильтры каталога">
         <h2 class="catalog-filters__title">Фильтры</h2>
-        <nav aria-label="Категории каталога">
-          <ul class="catalog-filters__links">
-            <li><a class="catalog-filters__link" href="#mono">Моносорта</a></li>
-            <li><a class="catalog-filters__link" href="#blends">Эспрессо-смеси</a></li>
-            <li><a class="catalog-filters__link" href="#accessories">Аксессуары</a></li>
-          </ul>
-        </nav>
-        <form class="catalog-filters__form" action="#">
-          <fieldset class="catalog-filters__group">
-            <legend class="catalog-filters__legend">Категория</legend>
-            <label class="catalog-filters__option"><input type="checkbox" name="category" value="mono" checked> Моносорта</label>
-            <label class="catalog-filters__option"><input type="checkbox" name="category" value="blend" checked> Смеси</label>
-          </fieldset>
-          <fieldset class="catalog-filters__group">
-            <legend class="catalog-filters__legend">Обжарка</legend>
-            <label class="catalog-filters__option"><input type="radio" name="roast" value="filter"> Под фильтр</label>
-            <label class="catalog-filters__option"><input type="radio" name="roast" value="espresso"> Под эспрессо</label>
-            <label class="catalog-filters__option"><input type="radio" name="roast" value="any" checked> Любая</label>
-          </fieldset>
-          <fieldset class="catalog-filters__group">
-            <legend class="catalog-filters__legend">Цена, ₽</legend>
-            <div class="catalog-filters__range">
-              <label class="catalog-filters__option">от <input class="catalog-filters__input" type="number" name="price-from" min="0" value="500"></label>
-              <label class="catalog-filters__option">до <input class="catalog-filters__input" type="number" name="price-to" min="0" value="1500"></label>
-            </div>
-          </fieldset>
-          <label class="catalog-filters__option"><input type="checkbox" name="in-stock" checked> Только в наличии</label>
-
+        <form class="catalog-filters__form" action="#" data-catalog-form>
+          <div class="catalog-filters__group">
+            <label class="catalog-filters__legend" for="catalog-search">Поиск по названию</label>
+            <input class="catalog-filters__input" id="catalog-search" name="query" type="search"
+              placeholder="Например, Кения" autocomplete="off">
+          </div>
+          <div class="catalog-filters__group">
+            <label class="catalog-filters__legend" for="category-filter">Категория</label>
+            <select class="catalog__select" id="category-filter" name="category">
+              <option value="all">Все категории</option>
+              <option value="mono">Моносорта</option>
+              <option value="blend">Смеси</option>
+              <option value="decaf">Без кофеина</option>
+              <option value="accessory">Аксессуары</option>
+            </select>
+          </div>
+          <label class="catalog-filters__option">
+            <input id="available-filter" name="available" type="checkbox"> Только в наличии
+          </label>
           <div class="catalog-filters__actions">
-            <button class="button button--small" type="button">Применить</button>
             <button class="button button--small button--secondary" type="reset">Сбросить</button>
           </div>
         </form>
@@ -92,194 +84,33 @@
 
       <div class="catalog__content">
         <div class="catalog__toolbar">
-          <p class="catalog__count">Найдено товаров: 8</p>
-          <label class="catalog__sort">
+          <p class="catalog__count" aria-live="polite" data-catalog-count>Загружаем товары…</p>
+          <label class="catalog__sort" for="sort-select">
             Сортировка:
-            <select class="catalog__select" name="sort">
-              <option value="popular">По популярности</option>
+            <select class="catalog__select" id="sort-select" name="sort">
+              <option value="default">По умолчанию</option>
               <option value="price-asc">Сначала дешевле</option>
               <option value="price-desc">Сначала дороже</option>
+              <option value="title-asc">По названию, А-Я</option>
+              <option value="rating-desc">По рейтингу</option>
             </select>
           </label>
         </div>
 
-        <section class="catalog__section" id="mono">
-          <h2 class="section-title">Моносорта</h2>
-          <div class="product-grid">
-            <article class="product-card product-card--hit">
-              <span class="product-card__badge">Хит</span>
-              <picture>
-                <source type="image/webp" srcset="images/products/ethiopia-400.webp 400w, images/products/ethiopia-800.webp 800w"
-                  sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw">
-                <img class="product-card__image" src="images/products/ethiopia-800.jpg"
-                  srcset="images/products/ethiopia-400.jpg 400w, images/products/ethiopia-800.jpg 800w"
-                  sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw" alt="Эфиопия Иргачеффе" width="800" height="600" loading="lazy">
-              </picture>
-              <div class="product-card__body">
-                <p class="product-card__category">Моносорт · Под фильтр</p>
-                <h3 class="product-card__title">Эфиопия Иргачеффе</h3>
-                <p class="product-card__description">Цветочный аромат, ноты бергамота и персика.</p>
-                <p class="product-card__price">890 ₽ <span class="product-card__unit">/ 250 г</span></p>
-                <div class="product-card__actions">
-                  <a class="button button--secondary" href="product.html">Подробнее<span class="visually-hidden">: Эфиопия Иргачеффе</span></a>
-                  <button class="button product-card__button" type="button" data-product="Эфиопия Иргачеффе">Заказать<span class="visually-hidden">: Эфиопия Иргачеффе</span></button>
-                </div>
-              </div>
-            </article>
-
-            <article class="product-card">
-              <picture>
-                <source type="image/webp" srcset="images/products/colombia-400.webp 400w, images/products/colombia-800.webp 800w"
-                  sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw">
-                <img class="product-card__image" src="images/products/colombia-800.jpg"
-                  srcset="images/products/colombia-400.jpg 400w, images/products/colombia-800.jpg 800w"
-                  sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw" alt="Колумбия Супремо" width="800" height="600" loading="lazy">
-              </picture>
-              <div class="product-card__body">
-                <p class="product-card__category">Моносорт · Универсальная</p>
-                <h3 class="product-card__title">Колумбия Супремо</h3>
-                <p class="product-card__description">Сбалансированный вкус с нотами карамели и ореха.</p>
-                <p class="product-card__price">760 ₽ <span class="product-card__unit">/ 250 г</span></p>
-                <div class="product-card__actions">
-                  <a class="button button--secondary" href="product.html">Подробнее<span class="visually-hidden">: Колумбия Супремо</span></a>
-                  <button class="button product-card__button" type="button" data-product="Колумбия Супремо">Заказать<span class="visually-hidden">: Колумбия Супремо</span></button>
-                </div>
-              </div>
-            </article>
-
-            <article class="product-card product-card--new">
-              <span class="product-card__badge">Новинка</span>
-              <picture>
-                <source type="image/webp" srcset="images/products/kenya-400.webp 400w, images/products/kenya-800.webp 800w"
-                  sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw">
-                <img class="product-card__image" src="images/products/kenya-800.jpg"
-                  srcset="images/products/kenya-400.jpg 400w, images/products/kenya-800.jpg 800w"
-                  sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw" alt="Кения АА" width="800" height="600" loading="lazy">
-              </picture>
-              <div class="product-card__body">
-                <p class="product-card__category">Моносорт · Под фильтр</p>
-                <h3 class="product-card__title">Кения АА</h3>
-                <p class="product-card__description">Яркая кислотность, чёрная смородина и томат.</p>
-                <p class="product-card__price">940 ₽ <span class="product-card__unit">/ 250 г</span></p>
-                <div class="product-card__actions">
-                  <a class="button button--secondary" href="product.html">Подробнее<span class="visually-hidden">: Кения АА</span></a>
-                  <button class="button product-card__button" type="button" data-product="Кения АА">Заказать<span class="visually-hidden">: Кения АА</span></button>
-                </div>
-              </div>
-            </article>
-
-            <article class="product-card product-card--soldout">
-              <span class="product-card__badge">Нет в наличии</span>
-              <picture>
-                <source type="image/webp" srcset="images/products/guatemala-400.webp 400w, images/products/guatemala-800.webp 800w"
-                  sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw">
-                <img class="product-card__image" src="images/products/guatemala-800.jpg"
-                  srcset="images/products/guatemala-400.jpg 400w, images/products/guatemala-800.jpg 800w"
-                  sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw" alt="Гватемала Антигуа" width="800" height="600" loading="lazy">
-              </picture>
-              <div class="product-card__body">
-                <p class="product-card__category">Моносорт · Универсальная</p>
-                <h3 class="product-card__title">Гватемала Антигуа</h3>
-                <p class="product-card__description">Молочный шоколад, специи и апельсиновая цедра.</p>
-                <p class="product-card__price">820 ₽ <span class="product-card__unit">/ 250 г</span></p>
-                <div class="product-card__actions">
-                  <a class="button button--secondary" href="product.html">Подробнее<span class="visually-hidden">: Гватемала Антигуа</span></a>
-                  <button class="button product-card__button" type="button" disabled>Нет в наличии</button>
-                </div>
-              </div>
-            </article>
-
-            <article class="product-card">
-              <picture>
-                <source type="image/webp" srcset="images/products/decaf-400.webp 400w, images/products/decaf-800.webp 800w"
-                  sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw">
-                <img class="product-card__image" src="images/products/decaf-800.jpg"
-                  srcset="images/products/decaf-400.jpg 400w, images/products/decaf-800.jpg 800w"
-                  sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw" alt="Колумбия Декаф" width="800" height="600" loading="lazy">
-              </picture>
-              <div class="product-card__body">
-                <p class="product-card__category">Без кофеина · Под эспрессо</p>
-                <h3 class="product-card__title">Колумбия Декаф</h3>
-                <p class="product-card__description">Мягкий вкус без кофеина: шоколад и печенье.</p>
-                <p class="product-card__price">780 ₽ <span class="product-card__unit">/ 250 г</span></p>
-                <div class="product-card__actions">
-                  <a class="button button--secondary" href="product.html">Подробнее<span class="visually-hidden">: Колумбия Декаф</span></a>
-                  <button class="button product-card__button" type="button" data-product="Колумбия Декаф">Заказать<span class="visually-hidden">: Колумбия Декаф</span></button>
-                </div>
-              </div>
-            </article>
+        <div class="catalog-empty" data-catalog-empty hidden>
+          <h2 class="catalog-empty__title">Ничего не нашлось</h2>
+          <p class="catalog-empty__text">Попробуйте изменить запрос или сбросить фильтры. Если нужного сорта нет, напишите нам, подскажем замену.</p>
+          <div class="catalog-empty__actions">
+            <button class="button" type="button" data-catalog-reset>Сбросить фильтры</button>
+            <a class="button button--secondary" href="contacts.html#feedback">Написать нам</a>
           </div>
-        </section>
-        <section class="catalog__section" id="blends">
-          <h2 class="section-title">Эспрессо-смеси</h2>
-          <div class="product-grid">
-            <article class="product-card product-card--hit">
-              <span class="product-card__badge">Хит</span>
-              <picture>
-                <source type="image/webp" srcset="images/products/utro-400.webp 400w, images/products/utro-800.webp 800w"
-                  sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw">
-                <img class="product-card__image" src="images/products/utro-800.jpg"
-                  srcset="images/products/utro-400.jpg 400w, images/products/utro-800.jpg 800w"
-                  sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw" alt="Эспрессо-смесь «Утро»" width="800" height="600" loading="lazy">
-              </picture>
-              <div class="product-card__body">
-                <p class="product-card__category">Смесь · Под эспрессо</p>
-                <h3 class="product-card__title">Эспрессо-смесь «Утро»</h3>
-                <p class="product-card__description">Плотное тело, шоколад и сухофрукты.</p>
-                <p class="product-card__price">690 ₽ <span class="product-card__unit">/ 250 г</span></p>
-                <div class="product-card__actions">
-                  <a class="button button--secondary" href="product.html">Подробнее<span class="visually-hidden">: Эспрессо-смесь «Утро»</span></a>
-                  <button class="button product-card__button" type="button" data-product="Эспрессо-смесь «Утро»">Заказать<span class="visually-hidden">: Эспрессо-смесь «Утро»</span></button>
-                </div>
-              </div>
-            </article>
+        </div>
 
-            <article class="product-card product-card--discount">
-              <span class="product-card__badge">−16%</span>
-              <picture>
-                <source type="image/webp" srcset="images/products/brazil-400.webp 400w, images/products/brazil-800.webp 800w"
-                  sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw">
-                <img class="product-card__image" src="images/products/brazil-800.jpg"
-                  srcset="images/products/brazil-400.jpg 400w, images/products/brazil-800.jpg 800w"
-                  sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw" alt="Бразилия Сантос" width="800" height="600" loading="lazy">
-              </picture>
-              <div class="product-card__body">
-                <p class="product-card__category">Смесь · Под эспрессо</p>
-                <h3 class="product-card__title">Бразилия Сантос</h3>
-                <p class="product-card__description">Мягкий вкус, какао и жареный орех.</p>
-                <p class="product-card__price"><s class="product-card__price-old">620 ₽</s> 520 ₽ <span class="product-card__unit">/ 250 г</span></p>
-                <div class="product-card__actions">
-                  <a class="button button--secondary" href="product.html">Подробнее<span class="visually-hidden">: Бразилия Сантос</span></a>
-                  <button class="button product-card__button" type="button" data-product="Бразилия Сантос">Заказать<span class="visually-hidden">: Бразилия Сантос</span></button>
-                </div>
-              </div>
-            </article>
-          </div>
-        </section>
-        <section class="catalog__section" id="accessories">
-          <h2 class="section-title">Аксессуары</h2>
-          <div class="product-grid">
-            <article class="product-card">
-              <picture>
-                <source type="image/webp" srcset="images/products/v60-400.webp 400w, images/products/v60-800.webp 800w"
-                  sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw">
-                <img class="product-card__image" src="images/products/v60-800.jpg"
-                  srcset="images/products/v60-400.jpg 400w, images/products/v60-800.jpg 800w"
-                  sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw" alt="Воронка V60" width="800" height="600" loading="lazy">
-              </picture>
-              <div class="product-card__body">
-                <p class="product-card__category">Аксессуар · Керамика, размер 02</p>
-                <h3 class="product-card__title">Воронка V60</h3>
-                <p class="product-card__description">Керамическая воронка для пуровера на 1-2 чашки.</p>
-                <p class="product-card__price">1 490 ₽ <span class="product-card__unit">/ шт.</span></p>
-                <div class="product-card__actions">
-                  <a class="button button--secondary" href="product.html">Подробнее<span class="visually-hidden">: Воронка V60</span></a>
-                  <button class="button product-card__button" type="button" data-product="Воронка V60">Заказать<span class="visually-hidden">: Воронка V60</span></button>
-                </div>
-              </div>
-            </article>
-          </div>
-        </section>
+        <div class="product-grid" data-products-container></div>
+
+        <noscript>
+          <p class="catalog-empty">Для работы каталога включите JavaScript в браузере.</p>
+        </noscript>
       </div>
     </div>
 
@@ -298,9 +129,9 @@
       <nav class="site-footer__column" aria-label="Каталог">
         <h2 class="site-footer__title">Каталог</h2>
         <ul class="site-footer__list">
-            <li><a class="site-footer__link" href="catalog.html#mono">Моносорта</a></li>
-            <li><a class="site-footer__link" href="catalog.html#blends">Эспрессо-смеси</a></li>
-            <li><a class="site-footer__link" href="catalog.html#accessories">Аксессуары</a></li>
+            <li><a class="site-footer__link" href="catalog.html?category=mono">Моносорта</a></li>
+            <li><a class="site-footer__link" href="catalog.html?category=blend">Эспрессо-смеси</a></li>
+            <li><a class="site-footer__link" href="catalog.html?category=accessory">Аксессуары</a></li>
         </ul>
       </nav>
       <nav class="site-footer__column" aria-label="Покупателям">
