@@ -1524,3 +1524,13 @@ button:disabled,
     transition: none !important;
   }
 }
+
+/* Учебный блок проверки JavaScript (КР №4) */
+.product-output {
+  padding: var(--space-md);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  color: #f9fafb;
+  background-color: var(--color-dark);
+  border-radius: var(--radius-md);
+}

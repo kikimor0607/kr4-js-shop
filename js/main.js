@@ -1,37 +1,45 @@
-// Минимальная логика: модальное окно <dialog>, обработка форм
-// и кнопки, которые раскрывают меню и фильтры на телефоне.
+// Общая логика сайта: функции для товара, обработка форм,
+// кнопки, которые раскрывают меню и фильтры на телефоне.
 
-const orderDialog = document.getElementById('order-dialog');
+console.log('Файл main.js подключён');
 
-// ---------- Модальное окно заявки ----------
-if (orderDialog) {
-  const selectedProductInput = document.getElementById('selected-product');
-  const selectedProductLabel = document.getElementById('selected-product-label');
-  const dialogSuccess = orderDialog.querySelector('.order-form__success');
-
-  // Любая кнопка с data-product открывает окно и подставляет товар.
-  document.querySelectorAll('[data-product]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const productName = button.dataset.product;
-      selectedProductInput.value = productName;
-      selectedProductLabel.textContent = productName;
-      dialogSuccess.hidden = true;
-      orderDialog.showModal();
-    });
-  });
-
-  // Кнопки «×» и «Отмена».
-  orderDialog.querySelectorAll('[data-dialog-close]').forEach((button) => {
-    button.addEventListener('click', () => orderDialog.close());
-  });
-
-  // Закрытие по клику на затемнённый фон.
-  orderDialog.addEventListener('click', (event) => {
-    if (event.target === orderDialog) {
-      orderDialog.close();
-    }
-  });
+// ---------- Функции для работы с товаром ----------
+function formatPrice(price) {
+  return `${price.toLocaleString('ru-RU')} ₽`;
 }
+
+function calculateDiscount(price, discountPercent) {
+  return Math.round(price * discountPercent / 100);
+}
+
+function calculateFinalPrice(price, discountPercent) {
+  return price - calculateDiscount(price, discountPercent);
+}
+
+function getProductStatus(item) {
+  if (item.isAvailable) {
+    return 'В наличии';
+  }
+  return 'Нет в наличии';
+}
+
+function createProductSummary(item) {
+  const finalPrice = calculateFinalPrice(item.price, item.discountPercent);
+  return `${item.title}: ${formatPrice(finalPrice)} со скидкой ${item.discountPercent}%. Статус: ${getProductStatus(item)}.`;
+}
+
+// Вывод на страницу только через textContent: так текст не превращается в HTML.
+const jsMessage = document.querySelector('.js-message');
+const productOutput = document.querySelector('.product-output');
+
+if (jsMessage) {
+  jsMessage.textContent = 'JavaScript подключён.';
+}
+
+if (productOutput) {
+  productOutput.textContent = createProductSummary(product);
+}
+
 
 // ---------- Формы заявки и обратной связи ----------
 document.querySelectorAll('.order-form').forEach((form) => {

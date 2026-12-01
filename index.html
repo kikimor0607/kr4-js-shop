@@ -10,6 +10,8 @@
   <script>document.documentElement.classList.add("js");</script>
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="images/favicon.png" type="image/png" sizes="64x64">
+  <script src="js/data.js" defer></script>
+  <script src="js/modal.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body id="top">
@@ -160,6 +162,12 @@
             </article>
           </div>
           <a class="popular__more" href="catalog.html">Смотреть весь каталог →</a>
+        </section>
+
+        <section class="js-check" aria-labelledby="js-check-title">
+          <h2 class="section-title" id="js-check-title">Проверка JavaScript</h2>
+          <p class="js-message">JavaScript пока не выполнился.</p>
+          <pre class="product-output"></pre>
         </section>
 
         <section class="reviews" id="reviews">
